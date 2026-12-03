@@ -5,3 +5,43 @@
 .reveal .plot-meta{margin:8px 0 0;color:#455f57;font:550 16px/1.3 var(--mono)}
 
 .reveal .family-map table{font-size:21px;line-height:1.16}.reveal .family-map td{padding:5px 10px!important}.family-map td:first-child{width:33%}.family-map small{font-weight:450;font-size:17px}.family-map em{font:650 13px var(--mono);color:#225e4e}.family-map td strong{color:#155546}.plot-key small{font-size:17px}
+
+/* Reorganised deck, 3 Dec: signposts, one-slide-per-benchmark builds, game question slides. */
+.reveal .agenda{list-style:none;margin:26px 0 0;padding:0;counter-reset:a;columns:2;column-gap:44px;max-width:1010px}
+.reveal .agenda li{counter-increment:a;font-size:23px;line-height:1.3;color:#6b7d76;padding:7px 0 7px 46px;position:relative;break-inside:avoid;border-bottom:1px solid #dbe4dc}
+.reveal .agenda li::before{content:counter(a);position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;background:#dfe8e0;color:#3d5a52;font:700 16px/30px var(--mono);text-align:center}
+.reveal .agenda li.on{color:var(--ink);font-weight:700}.reveal .agenda li.on::before{background:#126454;color:#fff}
+.reveal .part h2,.reveal .title-slide h2{font-size:2.5em;margin-top:.25em}
+.reveal .facts{margin:14px 0 0;display:block}
+.reveal .facts>div{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.reveal .facts dt{font:700 14px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#37665b;padding-top:5px;margin:0}
+.reveal .facts dd{margin:0;font-size:24px;line-height:1.34}
+.reveal .facts dd.task{font-size:26px;font-weight:600;color:#0f3f35}
+.reveal .two{display:grid;grid-template-columns:1.42fr 1fr;gap:30px;align-items:start}
+.reveal .watch{background:#fff6ec;border-left:5px solid #b4581c;padding:13px 18px 12px;margin-top:14px}
+.reveal .watch h3{font:750 15px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#96440f;margin:0 0 7px}
+.reveal .watch ul{margin:0 0 0 1em;padding:0}
+.reveal .watch li{font-size:21px;line-height:1.32;margin:0 0 8px}
+.reveal .site-grid{display:grid;grid-template-columns:500px 1fr;gap:28px;align-items:start;margin-top:10px}
+.reveal .site-grid img{display:block;width:500px;height:auto;max-height:none;margin:0;border:1px solid #9fb3aa;box-shadow:0 3px 14px #14302a26}
+.reveal .site-grid .go{margin:7px 0 0;font:650 20px var(--mono)}
+.reveal .site .facts{margin-top:0}.reveal .site .facts>div{grid-template-columns:110px 1fr}
+.reveal .site .watch{margin-top:12px;padding:10px 18px 6px}.reveal .site .watch ul{columns:2;column-gap:34px}.reveal .site .watch li{break-inside:avoid;font-size:20px}
+.reveal .gameq{text-align:center}
+.reveal .gameq .eyebrow{display:inline-block}
+.reveal .gameq h2{font-size:2.75em;max-width:none;margin:.55em auto .35em;line-height:1.08}
+.reveal .gameq .rule{font-size:1.28em;margin:0 auto .9em}
+.reveal .gameq .rule b{color:#126454;font-size:1.25em}
+.reveal .gameq .do{display:inline-block;background:#126454;color:#fff;font-weight:650;font-size:1.02em;padding:13px 26px;border-radius:8px;margin:0}
+.reveal .gameq .caption{margin-top:20px}
+.reveal .takeaway{font-weight:700;font-size:1.02em;color:#0f3f35;border-left:5px solid #267b65;padding:6px 0 6px 16px;margin-top:16px}
+.reveal .five{margin-left:1.2em}.reveal .five li{font-size:24px;line-height:1.34;margin-bottom:13px}
+.reveal .reveal-num{display:flex;align-items:baseline;gap:18px;margin-top:4px}
+.reveal .reveal-num .big{font-size:2.3em;margin:0}.reveal .reveal-num span:last-child{font-size:20px;color:var(--muted)}
+.reveal .family-map em.tag,.reveal em.tag{font:700 12px/1 var(--mono);font-style:normal;letter-spacing:.03em;padding:3px 6px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.reveal em.tag.f{background:#fbe3df;color:#9c2217}.reveal em.tag.c{background:#fdeecf;color:#7a5200}.reveal em.tag.r{background:#e3e6e4;color:#48524e}
+
+/* Reveal marks vertical stacks with .stack; the sibling deck uses that name for a diagram and shrinks it. */
+.reveal .slides>section.stack{font-size:inherit;gap:0}
+.reveal .caption.key{font-size:17px;margin:8px 0 0}#field .takeaway{margin-top:10px;font-size:.92em}#field .src{margin-top:12px}.reveal .family-map td{padding:4px 10px!important}
+.reveal .five b,.reveal .watch b,.reveal .lead b,.reveal .cards+p b,.reveal .join b{font-weight:750;color:#0f3f35}.reveal td small{display:block;font-size:.72em;font-weight:450;color:var(--muted)}#read-row td:first-child{width:25%}
