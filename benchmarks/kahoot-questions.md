@@ -9,7 +9,7 @@ Ten single-answer questions, 20 seconds each. Use standard points with the timer
 3. Charges for another attempt
 4. Asks the author to vote
 
-**Host note.** The old generator must close so its cleanup runs. [Source slide](index.html#/graders) · [Artificial Analysis · FrontierCode examples](https://artificialanalysis.ai/evaluations/frontiercode-2-0)
+**Host note.** The old generator must close so its cleanup runs. [Source slide](index.html#/b-fc) · [Artificial Analysis · FrontierCode examples](https://artificialanalysis.ai/evaluations/frontiercode-2-0)
 
 ## 2. Who ran the Copilot picker tests used for both rounds of the cost game?
 
@@ -18,7 +18,7 @@ Ten single-answer questions, 20 seconds each. Use standard points with the timer
 3. GitHub, the maker of Copilot **✓**
 4. The application team
 
-**Host note.** A maker can run a controlled comparison. Record the conflict of interest. [Source slide](index.html#/scorekeepers) · [GitHub · benchmarks preview](https://github.blog/changelog/2026-11-17-github-copilot-benchmarks-site-adds-harness-comparisons/)
+**Host note.** A maker can run a controlled comparison. Record the conflict of interest. [Source slide](index.html#/s-github) · [GitHub · benchmarks preview](https://github.blog/changelog/2026-11-17-github-copilot-benchmarks-site-adds-harness-comparisons/)
 
 ## 3. You keep the model and change the terminal's memory limit. What else might change?
 
@@ -54,7 +54,7 @@ Ten single-answer questions, 20 seconds each. Use standard points with the timer
 3. Hide the fix and review the trace **✓**
 4. Run the same grader twice
 
-**Host note.** Remove answer access and inspect how successful runs got there. [Source slide](index.html#/trust) · [Cursor · trajectory audit](https://cursor.com/blog/reward-hacking-coding-benchmarks)
+**Host note.** Remove answer access and inspect how successful runs got there. [Source slide](index.html#/guess-fix) · [Cursor · trajectory audit](https://cursor.com/blog/reward-hacking-coding-benchmarks)
 
 ## 7. Two Copilot settings look tied. Which task set should decide your team default?
 
