@@ -1,5 +1,7 @@
 # Engines & Harnesses
 
+[Reading the scoreboard](benchmarks/index.html) is Kay’s December 2026 talk on choosing coding models with benchmarks. The [run of show](benchmarks/README.md) includes the phone game, the Kahoot and the evidence ledger.
+
 An interactive web presentation on AI engineering — how language models actually
 work, and how to build the machine around them. From neurons to harnesses.
 
