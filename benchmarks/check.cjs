@@ -72,24 +72,38 @@ async function main(){
         const {h,v}=Reveal.getIndices(el);
         Reveal.slide(h,v,99);Reveal.layout();
         await new Promise(r=>requestAnimationFrame(r));
-        const nodes=[...el.querySelectorAll('h2,.src,p:not(.notes p),td,.plot-layout,.budget,.big,.qr,li')].filter(x=>!x.closest('aside'));
+        const nodes=[...el.querySelectorAll('h2,.src,p:not(.notes p),td,dd,dt,img,.watch,.plot-layout,.budget,.big,.qr,li')].filter(x=>!x.closest('aside'));
         for(const node of nodes){const r=node.getBoundingClientRect();if(r.width&&(r.top<-.5||r.left<-.5||r.bottom>innerHeight+.5||r.right>innerWidth+.5))out.push(el.id+' '+node.tagName);}
-        if(!el.id || !el.querySelector('aside.notes') || !el.querySelector('.src'))out.push('Missing slide metadata');
+        if(!el.id || !el.querySelector('aside.notes') || (!el.querySelector('.src') && !el.matches('.part,.gameq,.title-slide,#anatomy')))out.push('Missing slide metadata '+el.id);
       }
       const mainPath = all.filter(el => !Reveal.getIndices(el).v).map(el => el.id);
       return {count:all.length,overflow:out,mainPath};
     })()`);
     assert.deepEqual(info.overflow,[]);
     const timed = info.mainPath.slice(0,info.mainPath.indexOf('appendix'));
-    assert.equal(timed.length,22);
-    assert.deepEqual(timed.slice(0,3),['picker','join','guess-effort']);
-    assert.deepEqual(timed.slice(-7),['unlock','answer-1','answer-2','answer-3','picker-answer','kahoot','debrief']);
-    assert.equal(timed.filter(id=>id.startsWith('guess-')).length,3);
-    for(const id of ['guess-till','guess-effort','guess-fix']){
+    assert.equal(timed.length,48);
+    assert.deepEqual(timed.slice(0,7),['title','picker','join','r1-job-1','r1-job-2','r1-job-3','part-1']);
+    assert.deepEqual(timed.slice(7,14),['b-hle','b-swe','b-tb','b-fc','b-gdp','b-vend','b-arc']);
+    assert.deepEqual(timed.filter(id=>id.startsWith('s-')),['s-aa','s-arena','s-epoch','s-vals','s-github']);
+    assert.deepEqual(timed.filter(id=>id.startsWith('part-')).length,7);
+    assert.deepEqual(timed.slice(-10),['unlock','r2-job-1','r2-job-2','r2-job-3','answer-1','answer-2','answer-3','picker-answer','kahoot','debrief']);
+    // Every benchmark and scoreboard slide builds one line per key press and ends on "What to watch for".
+    for(const id of timed.filter(id=>/^(b|s)-/.test(id))){
       await run(`{const {h,v}=Reveal.getIndices(document.getElementById('${id}'));Reveal.slide(h,v,-1);}`);
-      assert.equal(await run(`document.querySelector('#${id} .fragment').classList.contains('visible')`),false);
-      await run('Reveal.nextFragment()');
-      assert(await run(`document.querySelector('#${id} .fragment').classList.contains('visible')`));
+      assert.equal(await run(`document.querySelectorAll('#${id} .fragment.visible').length`),0,id);
+      const total=await run(`document.querySelectorAll('#${id} .fragment').length`);
+      assert(total>=3,id);
+      for(let i=0;i<total;i++)await run('Reveal.nextFragment()');
+      assert(await run(`document.querySelector('#${id} .watch').classList.contains('visible')`),id);
+      assert.equal(await run(`Reveal.availableFragments().next`),false,id);
+    }
+    // Guess slides hide the number until the next key press.
+    for(const [id,sel] of [['b-vend','.reveal-num'],['guess-effort','.big'],['guess-fix','.big']]){
+      await run(`{const {h,v}=Reveal.getIndices(document.getElementById('${id}'));Reveal.slide(h,v,-1);}`);
+      assert.equal(await run(`!!document.querySelector('#${id} ${sel}').closest('.fragment.visible')`),false,id);
+      const steps=await run(`[...document.querySelectorAll('#${id} .fragment')].indexOf(document.querySelector('#${id} ${sel}').closest('.fragment'))+1`);
+      for(let i=0;i<steps;i++)await run('Reveal.nextFragment()');
+      assert(await run(`!!document.querySelector('#${id} ${sel}').closest('.fragment.visible')`),id);
     }
     await run(`{const {h,v}=Reveal.getIndices(document.getElementById('front'));Reveal.slide(h,v);}`);
     const point=await run(`(()=>{const b=document.querySelector('[data-interactive] svg').getBoundingClientRect();return {x:b.x+b.width*.8,y:b.y+b.height*.5};})()`);
@@ -125,8 +139,9 @@ async function main(){
           await run(`(()=>{const m=document.querySelector('#model'),e=document.querySelector('#effort');m.value=${JSON.stringify(p.model)};m.onchange();const opt=[...e.options].find(o=>o.text===${JSON.stringify(p.effort)});e.value=opt.value;e.onchange();document.querySelector('#screen button').click();})()`);
           await until("document.querySelector('.bill')");
           const clear=p.score>=bars[i],bill=p.usd*sizes[i];
-          assert.equal(await run("document.querySelector('.bill').textContent"),'$'+bill.toFixed(2));
-          assert.equal(await run("document.querySelector('.receipt b').textContent"),clear?'Cleared the bar':'Missed the bar');
+          assert.equal(await run("document.querySelector('.bill').textContent"),'$'+bill.toFixed(2)+(clear?'':' spent, bar missed'));
+          assert.equal(await run("document.querySelector('.pick').textContent"),'You picked: '+p.model+' · '+p.effort);
+          assert.equal(await run("document.querySelector('.receipt b').textContent"),clear?'CLEARED THE BAR':'FAILED');
           if(round===1)first.push({clear,bill});
           else{
             const a=first[i],label=clear&&(!a.clear||bill<a.bill)?'Beat round 1':clear&&a.clear&&bill===a.bill?'Matched round 1':'Did not beat round 1';

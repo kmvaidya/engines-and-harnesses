@@ -7,7 +7,7 @@ const scenarios = [
     "date": "3 Dec 2026 · reviewer capture",
     "size": 100,
     "bar": 65,
-    "title": "Make cross-file repository fixes",
+    "title": "Fix bugs that span several files",
     "rows": [
       {
         "model": "Copilot Fusion",
