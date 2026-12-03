@@ -1,5 +1,14 @@
 # Research index
 
+## Round 7 · reading AI benchmark scores
+
+- [Verification ledger](round7-verification.md) — primary-page checks, game rows, dates and rejected claims for the December 2026 talk. Use this over the survey.
+- [GitHub Copilot benchmark rows](round7-github-copilot-benchmarks.md) — the reviewer’s 3 December transcription of the Models view used in both game rounds.
+- [Artificial Analysis Coding Agent Index v2.1](round7-aa-coding-agent-index.md) — the reviewer’s 3 December capture of all 68 configurations, including the matched-effort harness comparison.
+- [Who measures](round7-who-measures.md) — survey of operators, funding, usage boards and audit groups.
+- [Benchmark catalogue](round7-benchmark-catalogue.md) — survey by task family, with examples and editions.
+- [Methods](round7-methods.md) — survey of uncertainty, cost, routing, integrity and local evaluations.
+
 Round 1: 38 files, all fetched **2026-08-12**. Round 2: 6 files fetched
 **2026-09-30** (see the end of this page). Every file opens with frontmatter
 carrying its source URL(s) and fetch date. The deck (`../index.html`) is built from these files,
